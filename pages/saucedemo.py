@@ -1,6 +1,9 @@
 # Lesson 9: Page Objects - each page's selectors and actions live in ONE place
 
 from playwright.sync_api import Page
+import os
+
+BASE_URL = os.getenv("BASE_URL", "https://www.saucedemo.com")
 
 
 class LoginPage:
@@ -12,7 +15,7 @@ class LoginPage:
         self.error_message = page.locator("[data-test='error']")
 
     def open(self):
-        self.page.goto("https://www.saucedemo.com")
+        self.page.goto(BASE_URL)
 
     def login(self, username: str, password: str = "secret_sauce"):
         self.username_box.fill(username)

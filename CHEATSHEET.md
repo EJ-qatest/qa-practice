@@ -364,3 +364,17 @@ def test_user_can_log_in(page: Page, username):   # username gets each value in 
 - One test, many inputs -> each runs (and passes/fails) separately: test_x[chromium-visual_user]
 - Add a case = add one word to the list
 - `git branch -m new-name` = rename the current branch
+
+### Markers: smoke vs regression (Nov 30)
+- Register in pytest.ini under `markers =`; tag with `@pytest.mark.smoke` above def (file needs `import pytest`)
+- `pytest -m smoke -v` (only smoke) | `pytest -m "not smoke" -v` | `pytest -v` (everything = regression)
+- Smoke = smallest set that says "app is alive" - ask: "if only this failed, would we stop everything?"
+- Branch names: no spaces (add-markers). Commit messages: say WHAT changed ("Add smoke markers to 6 critical tests")
+
+### Stage 4 challenges I've done (requirement -> test)
+| Date | Requirement (one sentence) | My test |
+|---|---|---|
+| Nov 12 | Sort by Name (A to Z): first = Sauce Labs Backpack, last = Test.allTheThings() T-Shirt (Red) | `test_product_sort_sequence` (sorts Z-A first to prove the sort works) |
+| Nov 17 | Add Backpack + Bike Light, open cart, remove Backpack on the cart page -> only Bike Light left, badge 1 | `test_removing_product_update_cart_badge` |
+| Nov 19 | (Android) Product page: set quantity to 3 with +, Add to cart -> badge shows 3 | `test_add_multiple_item_cartbadge` (qty starts at 1 -> tap + twice) |
+**Stage 4 rules:** write it in the right test file; allowed = my Page Objects, my existing tests, DevTools / Appium Inspector for missing locators; no asking for the first 10 minutes; I choose the test name + run command.

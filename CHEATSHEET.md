@@ -354,3 +354,13 @@ git pull                           #    download the merged change (opposite of 
 git branch -d my-change            #    optional: delete the local branch
 ```
 - VS Code terminal: View > Terminal (Ctrl + `). Clicking a file in the sidebar OPENS it - don't open venv/bin files.
+
+### Data-driven tests: parametrize (Nov 30)
+```python
+@pytest.mark.parametrize("username", ["standard_user", "visual_user", "problem_user"])
+def test_user_can_log_in(page: Page, username):   # username gets each value in turn
+    ...login_page.login(username)...
+```
+- One test, many inputs -> each runs (and passes/fails) separately: test_x[chromium-visual_user]
+- Add a case = add one word to the list
+- `git branch -m new-name` = rename the current branch

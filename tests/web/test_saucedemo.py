@@ -4,6 +4,8 @@
 from playwright.sync_api import Page, expect
 from pages import LoginPage, InventoryPage, CheckoutPage, CartPage,ProductPage
 import pytest
+from pages.saucedemo import BASE_URL
+
 
 
 def test_locked_out_user_sees_error(page: Page):
@@ -45,7 +47,7 @@ def test_login_works(page: Page):
     login_page = LoginPage(page)
     login_page.open()
     login_page.login("standard_user")
-    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
+    expect(page).to_have_url(f"{BASE_URL}/inventory.html")
 
 def test_sort_price_low_to_high(page: Page):
     login_page = LoginPage(page)
@@ -189,7 +191,7 @@ def test_back_to_products_keeps_cart(page: Page):
     product.add_to_cart()
     product.go_back()
 
-    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")         # prove we're back on the list
+    expect(page).to_have_url(f"{BASE_URL}/inventory.html")         # prove we're back on the list
     expect(inventory.cart_badge).to_have_text("1")
     expect(inventory.backpack_remove_button).to_have_text("Remove")
 
@@ -207,7 +209,7 @@ def test_continue_shopping_keeps_cart(page: Page):
     expect(cart.title).to_have_text("Your Cart")     # prove we're on the cart
     cart.continue_shopping()
 
-    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")           # prove we're back on the list
+    expect(page).to_have_url(f"{BASE_URL}/inventory.html")          # prove we're back on the list
     expect(inventory.cart_badge).to_have_text("1")
     expect(inventory.backpack_remove_button).to_have_text("Remove")
 
@@ -229,7 +231,7 @@ def test_cancel_checkout_returns_to_cart(page: Page):
     # click Cancel
     checkout.cancel()
     # prove you're back on the cart (URL)
-    expect(page).to_have_url("https://www.saucedemo.com/cart.html")
+    expect(page).to_have_url(f"{BASE_URL}/cart.html")
     # check the backpack is still in the cart
     expect(cart.item_names).to_have_text("Sauce Labs Backpack")
 
@@ -252,12 +254,11 @@ def test_cancel_at_overview_returns_to_inventory(page: Page):
     checkout.fill_details("qw", "we", "94563")
     
     #prove your are on overview page
-    expect(page).to_have_url("https://www.saucedemo.com/checkout-step-two.html")
-    #click cancel
+    expect(page).to_have_url(f"{BASE_URL}/checkout-step-two.html")
     checkout.cancel()
     
     #prove your are on inventory page
-    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
+    expect(page).to_have_url(f"{BASE_URL}/inventory.html")
     # check the backpack is still in the cart
     expect(inventory.cart_badge).to_have_text("1")
     expect(inventory.backpack_remove_button).to_have_text("Remove")
@@ -292,7 +293,7 @@ def test_standard_user_logins_cart_badge_zero(page: Page):
     login_page.login("standard_user")
 
     inventory = InventoryPage(page)
-    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
+    expect(page).to_have_url(f"{BASE_URL}/inventory.html")
     expect(inventory.product_names.first).to_be_visible()
     expect(inventory.cart_badge).not_to_be_visible()
 
@@ -314,7 +315,7 @@ def test_visual_user_cart_badge_leaks_to_next_user(page: Page):
     login_page.login("standard_user")
 
     inventory = InventoryPage(page)
-    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
+    expect(page).to_have_url(f"{BASE_URL}/inventory.html")
     expect(inventory.product_names.first).to_be_visible()
     expect(inventory.cart_badge).not_to_be_visible()
    
@@ -338,14 +339,6 @@ def test_product_sort_sequence(page):
     expect(inventory.product_names.last).to_have_text("Test.allTheThings() T-Shirt (Red)")
     
 
-"""Automate this: a user adds the Backpack and the Bike Light to the cart, opens the cart, and removes the Backpack from the cart page. The cart should then show only the Bike Light, and the badge should show 1.
-
-The rules:
-
-Write it in tests/web/test_saucedemo.py
-Allowed: your Page Objects, your existing tests, and Chrome DevTools on saucedemo.com to find any locator you’re missing (right-click → Inspect, like Inspector for the web)
-No asking me for the first 10 minutes
-You choose the test name and the run command """
 @pytest.mark.smoke 
 def test_removing_product_update_cart_badge(page):
     login_page = LoginPage(page)
@@ -369,7 +362,7 @@ def test_user_can_log_in(page: Page, username):
     login_page = LoginPage(page)
     login_page.open()
     login_page.login(username)
-    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
+    expect(page).to_have_url(f"{BASE_URL}/inventory.html")
     
     
     

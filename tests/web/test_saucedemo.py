@@ -19,7 +19,7 @@ def test_login_with_no_password(page: Page):
     login_page.login("standard_user", password="")
     expect(login_page.error_message).to_contain_text("Password is required")
 
-
+@pytest.mark.smoke 
 def test_add_backpack_shows_badge(page: Page):
     login_page = LoginPage(page)
     login_page.open()
@@ -28,6 +28,7 @@ def test_add_backpack_shows_badge(page: Page):
     inventory = InventoryPage(page)
     inventory.add_backpack_to_cart()
     expect(inventory.cart_badge).to_have_text("1")
+
 
 def test_remove_backpack_hides_badge(page: Page):
     login_page = LoginPage(page)
@@ -39,7 +40,7 @@ def test_remove_backpack_hides_badge(page: Page):
     expect(inventory.cart_badge).to_have_text("1")
     inventory.remove_backpack_from_cart()
     expect(inventory.cart_badge).not_to_be_visible()
-
+@pytest.mark.smoke 
 def test_login_works(page: Page):
     login_page = LoginPage(page)
     login_page.open()
@@ -91,7 +92,7 @@ def test_sort_name_z_to_a(page: Page):
     
     assert len(names_list) == 6, f"Expected 6 names, found {len(names_list)}"
     assert names_list == sorted(names_list, reverse=True), f"names not sorted Z to A: {names_list}"  
-
+@pytest.mark.smoke 
 def test_checkout_backpack(page: Page):
     login_page = LoginPage(page)
     login_page.open()
@@ -318,7 +319,7 @@ def test_visual_user_cart_badge_leaks_to_next_user(page: Page):
     expect(inventory.cart_badge).not_to_be_visible()
    
     #Automate this: when a user sorts the product list by Name (A to Z), the first product should be Sauce Labs Backpack and the last product should be Test.allTheThings() T-Shirt (Red).    
-    
+   
 def test_product_sort_sequence(page):
     login_page = LoginPage(page)
     login_page.open()
@@ -345,7 +346,7 @@ Write it in tests/web/test_saucedemo.py
 Allowed: your Page Objects, your existing tests, and Chrome DevTools on saucedemo.com to find any locator you’re missing (right-click → Inspect, like Inspector for the web)
 No asking me for the first 10 minutes
 You choose the test name and the run command """
-
+@pytest.mark.smoke 
 def test_removing_product_update_cart_badge(page):
     login_page = LoginPage(page)
     login_page.open()

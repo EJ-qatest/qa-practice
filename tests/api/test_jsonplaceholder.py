@@ -2,10 +2,11 @@
 # Read it first. Guess. Then run it.
 
 import requests
+import pytest
 
 BASE_URL = "https://jsonplaceholder.typicode.com"
 
-
+@pytest.mark.smoke 
 def test_get_one_user():
     response = requests.get(f"{BASE_URL}/users/1")
 
@@ -39,8 +40,9 @@ def test_get_one_post():
     assert post["id"] == 1
     assert post["title"] == "sunt aut facere repellat provident occaecati excepturi optio reprehenderit"
     assert post["title"] != "", "Post title should not be empty"
+    
 
-
+@pytest.mark.smoke 
 def test_create_post():
     new_post = {"title": "My first API post", "body": "Hello from Maru", "userId": 1}
 

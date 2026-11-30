@@ -362,6 +362,14 @@ def test_removing_product_update_cart_badge(page):
     expect(cart.item_names).to_have_text("Sauce Labs Bike Light")
     expect(cart.item_names).to_have_count(1)
     expect(inventory.cart_badge).to_have_text("1")
+
+@pytest.mark.parametrize("username", ["standard_user", "visual_user", "performance_glitch_user", "problem_user"])
+def test_user_can_log_in(page: Page, username):
+    login_page = LoginPage(page)
+    login_page.open()
+    login_page.login(username)
+    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
+    
     
     
     

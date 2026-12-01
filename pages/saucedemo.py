@@ -36,7 +36,7 @@ class InventoryPage:
         self.logout_link = page.locator("[data-test='logout-sidebar-link']")
         self.backpack_link = page.locator("[data-test='item-4-title-link']")
         self.backpack_remove_button = page.locator("[data-test='remove-sauce-labs-backpack']")
-
+        self.reset_app = page.locator("[data-test='reset-sidebar-link']")
         
        
         
@@ -63,6 +63,12 @@ class InventoryPage:
 # 
     def backpack_page(self):
         self.backpack_link.click()
+
+    def reset_app_state(self):
+        self.menu_button.click()
+        self.reset_app.click()
+            
+    
         
 
 class CartPage:

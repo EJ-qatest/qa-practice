@@ -15,8 +15,8 @@ into reliable, automated tests that run on every code change.
 | **Web UI tests** | 24 (Playwright + Page Object Model) |
 | **API tests** | 7 (`requests`, full CRUD + negative cases) |
 | **Android tests** | 10 (Appium + UiAutomator2, Page Object Model) on a demo shopping app and the Settings app |
-| **Known-bug tests** | 3 (2 web, 1 mobile), each paired with a passing control test |
-| **Bug reports** | 7 bugs (5 web, 2 mobile) + 2 requirements questions, with screenshot evidence |
+| **Known-bug tests** | 4 (3 web, 1 mobile), each paired with a passing control test |
+| **Bug reports** | 8 bugs (6 web, 2 mobile) + 2 requirements questions, with screenshot evidence |
 | **CI** | Every push runs the suite on GitHub Actions, with an HTML report and failure screenshots |
 
 ## What's in this repo
@@ -65,6 +65,7 @@ I explored the app by hand first, like I would on a real project, and wrote up w
 | [BUG-003](bug-reports/BUG-003-cart-shared-between-users.md) | Cart is shared between users on the same browser, and the next user can check out with it | High | Yes |
 | [BUG-004](bug-reports/BUG-004-random-prices-visual-user.md) | Product list shows random prices; checkout charges the real price | High | Yes |
 | [BUG-005](bug-reports/BUG-005-misaligned-titles.md) | Product titles and a button are misaligned (`visual_user`) | Low | - |
+| [BUG-006](bug-reports/BUG-006-reset-keeps-remove-buttons.md) | After "Reset App State", products still show "Remove" instead of "Add to cart" | Low | Yes |
 | [MOBILE-BUG-001](bug-reports/MOBILE-BUG-001-back-after-checkout.md) | Android: pressing Back after "Checkout Complete" lets the user place the same order again | High | Yes |
 | [MOBILE-BUG-002](bug-reports/MOBILE-BUG-002-cart-shared-between-users.md) | Android: a new user sees the previous user's cart (same bug as BUG-003 on web) | High | - |
 | [QUESTION-001](bug-reports/QUESTION-001-quantity.md) | Can a customer order more than one of the same product? | - | - |
@@ -105,7 +106,7 @@ pytest tests/web -v --headed --slowmo 500      # watch the browser while UI test
 pytest -k cancel -v                            # only tests with "cancel" in the name
 ```
 
-Expected result: all tests pass, plus 2 `xfailed` (the known web bugs above).
+Expected result: all tests pass, plus 3 `xfailed` (the known web bugs above).
 
 **Android tests** need a running emulator and Appium server:
 

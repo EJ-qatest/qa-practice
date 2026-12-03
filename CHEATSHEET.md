@@ -403,3 +403,6 @@ I built 14 page objects (web: LoginPage, InventoryPage, CartPage, CheckoutPage, 
 4. Are the final checks SPECIFIC? (exact element + exact text, not "body contains" / "no error visible")
 5. Could this test pass even if the feature were broken? If yes -> it's lying.
 - Read error messages literally: "takes 0 but 1 given" = one TOO MANY; "resolved to 6" = TOO MANY matches; "already exists" = tried to CREATE again
+
+- Prove an xfail fails for the RIGHT reason: `pytest ... -k name -v --runxfail` (ignores xfail, shows the real failure line) (Dec 3)
+- Severity depends on workarounds: check "can the user still get it done another way?" before calling it High

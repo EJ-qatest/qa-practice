@@ -395,3 +395,11 @@ Shopping cart example: add item / view cart / change quantity / remove item.
 **POM (Page Object Model)** = each page/screen gets its own class holding WHERE things are (locators) and WHAT you can do there (methods). Tests use those classes, not raw locators.
 **Why:** a locator changes -> fix it in ONE place (LoginPage), not 20 tests. And tests read like test cases: `login_page.login("standard_user")`.
 I built 14 page objects (web: LoginPage, InventoryPage, CartPage, CheckoutPage, ProductPage; mobile: SettingsScreen, LoginScreen, ProductsScreen, ProductScreen, CartScreen, ShippingScreen, PaymentScreen, ReviewScreen, CompleteScreen).
+
+### Reviewing a test (AI-written or not) - checklist (Dec 2)
+1. Every method call has `()`? (missing = the action silently never happens)
+2. Does the SETUP get proven? (badge "1", cart contents) - otherwise false pass
+3. Is each page proven before acting on it? (title / URL)
+4. Are the final checks SPECIFIC? (exact element + exact text, not "body contains" / "no error visible")
+5. Could this test pass even if the feature were broken? If yes -> it's lying.
+- Read error messages literally: "takes 0 but 1 given" = one TOO MANY; "resolved to 6" = TOO MANY matches; "already exists" = tried to CREATE again

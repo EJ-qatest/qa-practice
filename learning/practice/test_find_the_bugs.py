@@ -17,13 +17,13 @@ def test_get_user_two():
 
 
 def test_create_comment():
-    new_comment = {"postId": 1, "name": "Maru", "email": "maru@example.com", "body": "Great post"}
+    new_comment = {"postId": 1, "name": "EJ", "email": "ej@example.com", "body": "Great post"}
 
     response = requests.post(f"{BASE_URL}/comments", json=new_comment)
 
     assert response.status_code == 201
     created = response.json()
-    assert created["email"] == "maru@example.com"
+    assert created["email"] == "ej@example.com"
 
 
 def test_post_one_has_a_title():

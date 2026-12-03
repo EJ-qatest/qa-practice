@@ -376,6 +376,20 @@ def test_reset_app_state_clears_cart(page: Page):
     inventory.reset_app_state()
     expect(inventory.cart_badge).not_to_be_visible()
 
+@pytest.mark.xfail(raises=AssertionError, reason="BUG-006: Clicking reset app state doesn't reset add to cart button")
+def test_reset_app_state_resets_add_to_cart_buttons(page: Page):
+    login_page = LoginPage(page)
+    login_page.open()
+    login_page.login("standard_user")
+    inventory = InventoryPage(page)
+    expect(page).to_have_url(f"{BASE_URL}/inventory.html")
+    inventory.add_backpack_to_cart()
+    expect(inventory.cart_badge).to_have_text("1")
+    inventory.reset_app_state()
+    expect(inventory.backpack_add_button).to_contain_text("Add to cart")
+    
+
+
 
 
     

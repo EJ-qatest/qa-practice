@@ -37,6 +37,7 @@ class InventoryPage:
         self.backpack_link = page.locator("[data-test='item-4-title-link']")
         self.backpack_remove_button = page.locator("[data-test='remove-sauce-labs-backpack']")
         self.reset_app = page.locator("[data-test='reset-sidebar-link']")
+        self.backpack_add_button = page.locator("[data-test='add-to-cart-sauce-labs-backpack']")
         
        
         

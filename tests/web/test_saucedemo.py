@@ -363,7 +363,21 @@ def test_user_can_log_in(page: Page, username):
     login_page.open()
     login_page.login(username)
     expect(page).to_have_url(f"{BASE_URL}/inventory.html")
-    
+
+def test_reset_app_state_clears_cart(page: Page):
+    login_page = LoginPage(page)
+    login_page.open()
+    login_page.login("standard_user")
+    inventory = InventoryPage(page)
+    expect(page).to_have_url(f"{BASE_URL}/inventory.html")
+    inventory.add_backpack_to_cart()
+    inventory.add_bike_light_to_cart()
+    expect(inventory.cart_badge).to_have_text("2")
+    inventory.reset_app_state()
+    expect(inventory.cart_badge).not_to_be_visible()
+
+
+
     
     
     

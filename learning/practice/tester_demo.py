@@ -12,12 +12,12 @@ class Tester:
         print(self.name, "has found", self.bugs_found, "bugs")
 
 
-maru = Tester("Maru", 6)
+ej = Tester("EJ", 6)
 alex = Tester("Alex", 2)
 
-maru.introduce()
+ej.introduce()
 alex.introduce()
 
-maru.find_bug()
-maru.find_bug()
+ej.find_bug()
+ej.find_bug()
 alex.find_bug()

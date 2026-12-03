@@ -378,3 +378,28 @@ def test_user_can_log_in(page: Page, username):   # username gets each value in 
 | Nov 17 | Add Backpack + Bike Light, open cart, remove Backpack on the cart page -> only Bike Light left, badge 1 | `test_removing_product_update_cart_badge` |
 | Nov 19 | (Android) Product page: set quantity to 3 with +, Add to cart -> badge shows 3 | `test_add_multiple_item_cartbadge` (qty starts at 1 -> tap + twice) |
 **Stage 4 rules:** write it in the right test file; allowed = my Page Objects, my existing tests, DevTools / Appium Inspector for missing locators; no asking for the first 10 minutes; I choose the test name + run command.
+
+### Environment config (Nov 30)
+- `pages/saucedemo.py`: `import os` + `BASE_URL = os.getenv("BASE_URL", "https://www.saucedemo.com")` (default if not set)
+- Tests: `from pages.saucedemo import BASE_URL` then `f"{BASE_URL}/inventory.html"` (keep the page name!)
+- Run against another env: `BASE_URL=https://staging.example.com pytest -v`
+- After ANY refactor: run all tests -> same result = refactor OK
+- Good PR description: WHAT changed, WHY, HOW to use/test it
+- VS Code: Find & Replace in file = Cmd+Option+F; go to line = Ctrl+G
+
+### Interview answers in plain words (Dec 1)
+**CRUD** = the 4 basic things you do with data: **C**reate (POST), **R**ead (GET), **U**pdate (PUT), **D**elete (DELETE).
+"Full CRUD" = I tested all 4 (test_create_post, test_get_one_user, test_update_post, test_delete_post).
+Shopping cart example: add item / view cart / change quantity / remove item.
+
+**POM (Page Object Model)** = each page/screen gets its own class holding WHERE things are (locators) and WHAT you can do there (methods). Tests use those classes, not raw locators.
+**Why:** a locator changes -> fix it in ONE place (LoginPage), not 20 tests. And tests read like test cases: `login_page.login("standard_user")`.
+I built 14 page objects (web: LoginPage, InventoryPage, CartPage, CheckoutPage, ProductPage; mobile: SettingsScreen, LoginScreen, ProductsScreen, ProductScreen, CartScreen, ShippingScreen, PaymentScreen, ReviewScreen, CompleteScreen).
+
+### Reviewing a test (AI-written or not) - checklist (Dec 2)
+1. Every method call has `()`? (missing = the action silently never happens)
+2. Does the SETUP get proven? (badge "1", cart contents) - otherwise false pass
+3. Is each page proven before acting on it? (title / URL)
+4. Are the final checks SPECIFIC? (exact element + exact text, not "body contains" / "no error visible")
+5. Could this test pass even if the feature were broken? If yes -> it's lying.
+- Read error messages literally: "takes 0 but 1 given" = one TOO MANY; "resolved to 6" = TOO MANY matches; "already exists" = tried to CREATE again

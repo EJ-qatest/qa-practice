@@ -44,7 +44,7 @@ def test_get_one_post():
 
 @pytest.mark.smoke 
 def test_create_post():
-    new_post = {"title": "My first API post", "body": "Hello from Maru", "userId": 1}
+    new_post = {"title": "My first API post", "body": "Hello from EJ", "userId": 1}
 
     response = requests.post(f"{BASE_URL}/posts", json=new_post)
 
@@ -55,7 +55,7 @@ def test_create_post():
     assert "id" in created
     
 def test_update_post():
-    updated_post = {"title": "My updated title", "body": "Changed by Maru", "userId": 1}
+    updated_post = {"title": "My updated title", "body": "Changed by EJ", "userId": 1}
 
     response = requests.put(f"{BASE_URL}/posts/1", json=updated_post)
 

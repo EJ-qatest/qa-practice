@@ -406,3 +406,11 @@ I built 14 page objects (web: LoginPage, InventoryPage, CartPage, CheckoutPage, 
 
 - Prove an xfail fails for the RIGHT reason: `pytest ... -k name -v --runxfail` (ignores xfail, shows the real failure line) (Dec 3)
 - Severity depends on workarounds: check "can the user still get it done another way?" before calling it High
+
+### 3 ways to find an app's package + activity (Dec 14)
+1. **adb (most reliable)** - app open on emulator:
+   - Current screen: `adb shell dumpsys window | grep mCurrentFocus` -> package/activity
+   - Launcher ("front door") activity Appium needs: `adb shell cmd package resolve-activity --brief <package>`
+2. **Appium Inspector** - click any element -> Selected Element shows its `package`. Activity: Commands tab (look for current activity / current package commands).
+3. **In code** (inside a test): `driver.current_package`, `driver.current_activity`
+Interview line: "package = the app's unique ID in Android, activity = the screen it starts on. I find them with adb or Appium Inspector."
